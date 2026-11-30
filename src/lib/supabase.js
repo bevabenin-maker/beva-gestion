@@ -5,6 +5,16 @@ export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_gQ3vAqx13bYldbATsPS6wA_2
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
 
+async function loadAttendanceTable(table) {
+  const data = []
+  for (let offset = 0; ; offset += 500) {
+    const page = await supabase.from(table).select('*').order('id').range(offset, offset + 499)
+    if (page.error) return page
+    data.push(...page.data)
+    if (page.data.length < 500) return { data, error: null }
+  }
+}
+
 export async function loadCoreData(userId) {
   const requests = await Promise.all([
     supabase.from('staff_members').select('*').eq('user_id', userId).single(),
@@ -18,9 +28,9 @@ export async function loadCoreData(userId) {
     supabase.from('intakes').select('*').order('start_date', { ascending: false }),
     supabase.from('teacher_access_accounts').select('id,formation_id,professor_name,active,password_configured,created_at,updated_at').order('professor_name'),
     supabase.from('attendance_schedules').select('*').order('weekday').order('start_time'),
-    supabase.from('attendance_sessions').select('*').order('session_date', { ascending: false }),
-    supabase.from('attendance_records').select('*'),
-    supabase.from('attendance_makeups').select('*').order('completed_on', { ascending: false })
+    loadAttendanceTable('attendance_sessions'),
+    loadAttendanceTable('attendance_records'),
+    loadAttendanceTable('attendance_makeups')
   ])
   const firstError = requests.find(result => result.error)?.error
   if (firstError) throw firstError

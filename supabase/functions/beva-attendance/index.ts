@@ -1,3 +1,4 @@
+import { pendingMakeups } from "../../../src/lib/pending-makeups.js"
 import "jsr:@supabase/functions-js/edge-runtime.d.ts"
 import { createClient } from "npm:@supabase/supabase-js@2.57.4"
 
@@ -121,6 +122,16 @@ async function eligibleEnrollments(formationId: string, intakeId: string) {
   return (data || []).sort((a, b) => String(a.students?.last_name || "").localeCompare(String(b.students?.last_name || ""), "fr"))
 }
 
+async function readAttendanceRows(query: () => any) {
+  const rows: any[] = []
+  for (let offset = 0; ; offset += 500) {
+    const { data, error } = await query().range(offset, offset + 499)
+    if (error) throw error
+    rows.push(...(data || []))
+    if (!data || data.length < 500) return rows
+  }
+}
+
 async function buildContext(account: any) {
   const intake = await activeIntake()
   const [{ data: schedules, error: scheduleError }, enrollments] = await Promise.all([
@@ -130,32 +141,20 @@ async function buildContext(account: any) {
   ])
   if (scheduleError) throw scheduleError
 
-  const since = new Date()
-  since.setUTCDate(since.getUTCDate() - 70)
-  const sinceDate = since.toISOString().slice(0, 10)
-  const { data: sessions, error: sessionError } = await admin.from("attendance_sessions")
+  const sessions = await readAttendanceRows(() => admin.from("attendance_sessions")
     .select("*").eq("formation_id", account.formation_id).eq("intake_id", intake.id)
-    .gte("session_date", sinceDate).order("session_date", { ascending: false })
-  if (sessionError) throw sessionError
-  const sessionIds = (sessions || []).map(item => item.id)
-  let records: any[] = []
-  if (sessionIds.length) {
-    const result = await admin.from("attendance_records").select("*").in("session_id", sessionIds)
-    if (result.error) throw result.error
-    records = result.data || []
+    .lte("session_date", localDate()).order("id"))
+  const records: any[] = []
+  const makeups: any[] = []
+  for (let offset = 0; offset < sessions.length; offset += 100) {
+    const sessionIds = sessions.slice(offset, offset + 100).map(item => item.id)
+    records.push(...await readAttendanceRows(() => admin.from("attendance_records").select("*").in("session_id", sessionIds).order("id")))
   }
-  const recordIds = records.map(item => item.id)
-  let makeups: any[] = []
-  if (recordIds.length) {
-    const result = await admin.from("attendance_makeups").select("*").in("attendance_record_id", recordIds)
-    if (result.error) throw result.error
-    makeups = result.data || []
+  for (let offset = 0; offset < records.length; offset += 100) {
+    const recordIds = records.slice(offset, offset + 100).map(item => item.id)
+    makeups.push(...await readAttendanceRows(() => admin.from("attendance_makeups").select("*").in("attendance_record_id", recordIds).order("id")))
   }
-  const madeUp = new Set(makeups.map(item => item.attendance_record_id))
-  const enrollmentById = new Map(enrollments.map((item: any) => [item.id, item]))
-  const openAbsences = records.filter(item => item.status === "absent" && !madeUp.has(item.id))
-    .map(item => ({ ...item, enrollment: enrollmentById.get(item.enrollment_id) || null }))
-    .filter(item => item.enrollment)
+  const openAbsences = pendingMakeups({ sessions, records, makeups, enrollments, through: localDate() })
 
   return {
     account: { id: account.id, professorName: account.professor_name, formation: account.formations },
@@ -308,8 +307,10 @@ async function cancelSession(req: Request, body: any) {
 async function completeMakeups(req: Request, body: any) {
   const { account } = await requireTeacher(req)
   const context = await buildContext(account)
-  const allowed = new Set(context.openAbsences.map((item: any) => item.id))
-  const selected = [...new Set((body.attendanceRecordIds || []).filter((id: string) => allowed.has(id)))]
+  const requested = new Set(Array.isArray(body.attendanceRecordIds) ? body.attendanceRecordIds : [])
+  const selected = [...new Set(context.openAbsences
+    .filter((item: any) => item.recordIds.some((id: string) => requested.has(id)))
+    .flatMap((item: any) => item.recordIds))]
   if (!selected.length) throw new Error("NO_MAKEUP_SELECTED")
   const rows = selected.map(attendanceRecordId => ({
     attendance_record_id: attendanceRecordId, completed_on: localDate(),
