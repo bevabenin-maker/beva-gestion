@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BEVA — Épreuve de japonais 1 h 30</title>
+<style>
+:root{--navy:#071a33;--navy2:#0d2b50;--gold:#d8aa3c;--cream:#f7f4ed;--white:#fff;--text:#152238;--muted:#667085;--ok:#138a5b;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:linear-gradient(180deg,#eef2f6 0,#f7f4ed 100%);color:var(--text)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:22px 18px;border-bottom:5px solid var(--gold);position:sticky;top:0;z-index:20;box-shadow:0 6px 20px #071a3322}
+.header-inner{max-width:1040px;margin:auto;display:flex;align-items:center;gap:18px}.logo{width:74px;height:74px;object-fit:contain;background:white;border-radius:16px;padding:7px}
+.brand h1{margin:0;font-size:clamp(22px,4vw,36px);letter-spacing:.4px}.brand p{margin:4px 0 0;opacity:.86}.timer{margin-left:auto;background:#ffffff16;border:1px solid #ffffff33;padding:10px 14px;border-radius:12px;font-weight:800;font-size:20px;min-width:118px;text-align:center}
+main{max-width:1040px;margin:24px auto 60px;padding:0 16px}.card{background:white;border-radius:18px;box-shadow:0 8px 28px #071a3312;padding:22px;margin-bottom:18px;border:1px solid #e8eaee}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px}.badge{display:inline-block;background:#fff6d9;color:#795c0b;border:1px solid #ecd083;border-radius:999px;padding:6px 10px;font-weight:700;font-size:13px}.hero h2{margin:10px 0 8px;font-size:28px}.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.meta span{background:#f4f6f8;border-radius:10px;padding:8px 10px;font-weight:650}.rules{background:#071a33;color:white;border-radius:14px;padding:16px}.rules h3{margin-top:0;color:#f2c75c}.rules ul{padding-left:18px;margin-bottom:0}.student{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:#344054}.field input{width:100%;padding:12px 13px;border:1px solid #ccd2db;border-radius:10px;font-size:16px}.section-title{display:flex;align-items:center;gap:10px;margin:34px 0 12px}.section-title .num{background:var(--gold);color:var(--navy);font-weight:900;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}.section-title h2{margin:0;color:var(--navy)}.section-title small{display:block;color:var(--muted);font-weight:500}.question{padding:18px 0;border-bottom:1px solid #edf0f3}.question:last-child{border-bottom:0}.qtext{font-size:17px;font-weight:750;line-height:1.55;margin-bottom:12px}.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;border:1px solid #dfe4ea;padding:10px 12px;border-radius:10px;cursor:pointer;transition:.15s}.option:hover{border-color:#aab7c7;background:#f8fafc}.option input{margin-top:4px;transform:scale(1.12)}.reading{background:#f7f9fc;border-left:4px solid var(--gold);padding:16px;border-radius:10px;white-space:pre-line;font-size:17px;line-height:1.8;margin-bottom:10px}.audio-btn{border:0;background:var(--navy);color:white;border-radius:10px;padding:10px 14px;font-weight:750;cursor:pointer;margin-bottom:10px}.audio-btn:hover{background:var(--navy2)}.submit-wrap{text-align:center;margin:28px 0}.submit{border:0;background:linear-gradient(135deg,#d3a431,#f0c861);color:#14223a;font-weight:900;font-size:18px;padding:15px 28px;border-radius:12px;cursor:pointer;box-shadow:0 8px 24px #d8aa3c44}.submit:hover{transform:translateY(-1px)}.result{display:none;text-align:center;padding:28px}.score{font-size:54px;font-weight:950;color:var(--navy)}.pct{font-size:22px;font-weight:800;color:#7c621e}.result-message{font-size:18px;margin-top:8px}.review{margin-top:20px;text-align:left}.review .wrong{background:#fff2f0;border-left:4px solid var(--bad);padding:10px 12px;margin:8px 0;border-radius:8px}.review .right{background:#eefbf5;border-left:4px solid var(--ok);padding:10px 12px;margin:8px 0;border-radius:8px}.progress{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-top:12px}.progress>div{height:100%;background:linear-gradient(90deg,var(--navy2),var(--gold));width:0}.footer-note{text-align:center;color:#667085;margin:24px 0;font-size:13px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.student{grid-template-columns:1fr}.header-inner{align-items:flex-start}.logo{width:58px;height:58px}.timer{font-size:16px;min-width:98px;padding:8px}.brand p{font-size:13px}.card{padding:16px}}
+@media print{header{position:static}.submit-wrap,.audio-btn{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+<img class="logo" src="brand/beva-logo.png" alt="Logo BEVA">
+<div class="brand"><h1>BEVA にほんご ①</h1><p>Épreuve de japonais — Niveau débutant</p></div>
+<div class="timer" id="timer">01:30:00</div>
+</div></header>
+<main>
+<section class="card hero">
+<div>
+<span class="badge">ÉVALUATION OFFICIELLE BEVA</span>
+<h2>Épreuve finale — 1 h 30</h2>
+<p>Cette épreuve porte sur les acquis du volume 1 : hiragana, katakana, vocabulaire, grammaire, compréhension écrite et compréhension orale.</p>
+<div class="meta"><span>Durée : 90 min</span><span>40 questions</span><span>80 points</span><span>2 pts / question</span></div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
+<div class="rules"><h3>Consignes</h3><ul><li>Une seule réponse par question.</li><li>Dictionnaire et documents interdits.</li><li>Le chronomètre démarre avec l'épreuve.</li><li>À la fin, cliquez sur « Terminer et voir ma note ».</li><li>À 0:00, l'épreuve est envoyée automatiquement.</li></ul></div>
+</section>
+<section class="card student">
+<div class="field"><label>Nom et prénom</label><input id="studentName" required placeholder="Ex. Koffi Mensah"></div>
+<div class="field"><label>Classe / Groupe</label><input id="studentGroup" placeholder="Ex. Japonais — Groupe A"></div>
+</section>
+<div id="exam"></div>
+<div class="submit-wrap"><button class="submit" id="submitBtn">Terminer et voir ma note</button></div>
+<section class="card result" id="result"><div class="badge">RÉSULTAT</div><div class="score" id="score"></div><div class="pct" id="pct"></div><div class="result-message" id="message"></div><div class="review" id="review"></div></section>
+<div class="footer-note">BEVA — Atrokpocodji, Bénin · Épreuve numérique de japonais</div>
+</main>
+<script>
+const sections=[
+{title:"もじ・ごい",subtitle:"Écriture & vocabulaire",questions:[
+["日本 se lit :",["にほん","にちほん","ひほん","ほんに"],0],
+["山 se lit :",["かわ","やま","ひと","ほん"],1],
+["おみやげ signifie :",["billet","cadeau / souvenir","chambre","voyage"],1],
+["せんぷうき signifie :",["ventilateur","table","douche","cuisine"],0],
+["にぎやか signifie :",["calme","animé","froid","vieux"],1],
+["« bus » s'écrit en katakana :",["バス","パス","バズ","パズ"],0],
+["« hôtel » s'écrit en katakana :",["ホテル","ホテルー","ホテラ","ホテルン"],0],
+["« famille » en japonais est :",["かぞく","かさ","くに","いえ"],0],
+["« demain » en japonais est :",["きのう","きょう","あした","あさ"],2],
+["1 500 se lit :",["せんごひゃく","ごせんひゃく","せんごじゅう","いちまんごひゃく"],0]
+]},
+{title:"ぶんぽう",subtitle:"Grammaire",questions:[
+["わたし（　）ベナンじんです。",["が","は","を","で"],1],
+["バス（　）がっこうに いきます。",["に","で","を","が"],1],
+["ごはん（　）たべました。",["に","を","で","が"],1],
+["にわに マンゴーの きが（　）。",["います","あります","します","いきます"],1],
+["だいどころに ははが（　）。",["あります","います","ありません","いきます"],1],
+["ねこは テーブルの（　）に います。",["した","あした","します","したい"],0],
+["コトヌーは（　）まちです。",["にぎやか","にぎやかな","にぎやかい","にぎやかの"],1],
+["この かばんは（　）です。",["たかい","たかな","たかく","たかいな"],0],
+["きょうは あまり あつく（　）です。",["ない","じゃない","ありません","いません"],0],
+["この まちは しずか（　）。",["くないです","じゃないです","ないです","いません"],1],
+["きのう、にほんごを（　）。",["べんきょうします","べんきょうしました","べんきょうしませんか","べんきょうしましょう"],1],
+["しょうらい、にほんで（　）です。",["はたらきたい","はたらきました","はたらきますか","はたらきません"],0],
+["あした、いっしょに うみに（　）。",["いきませんか","いきました","いきませんでした","いきますでした"],0],
+["「いっしょに たべませんか。」への いい こたえは？",["いいですね！","いくらですか。","なんですか。","ありません。"],0],
+["にちようびに（　）。",["いきましょう","いきませんでした","いきましたか","いきたいか"],0]
+]},
+{title:"どっかい",subtitle:"Compréhension écrite",reading:`わたしは グラースです。ベナンじんです。
+うちは ゴドメに あります。
+かぞくは よにんです。ちちと ははと いもうとが います。
+にわに マンゴーの きが あります。
+わたしの へやに テーブルと せんぷうきが あります。
+きのう、BEVAで にほんごを べんきょうしました。
+それから、ともだちと レストランに いきました。ごはんと さかなを たべました。
+しょうらい、にほんに いきたいです。`,questions:[
+["グラースさんは どこの ひとですか。",["にほん","ベナン","フランス","アメリカ"],1],
+["うちは どこに ありますか。",["コトヌー","ゴドメ","にほん","ポルトノボ"],1],
+["かぞくは なんにんですか。",["ふたり","さんにん","よにん","ごにん"],2],
+["にわに なにが ありますか。",["ねこ","マンゴーの き","バス","でんしゃ"],1],
+["へやに なにが ありますか。",["テーブルと せんぷうき","くるまと バス","ねこと いぬ","マンゴーと バナナ"],0],
+["きのう、どこで にほんごを べんきょうしましたか。",["ホテル","BEVA","レストラン","うち"],1],
+["それから、だれと レストランに いきましたか。",["せんせい","かぞく","ともだち","いもうと"],2],
+["レストランで なにを たべましたか。",["パンと バナナ","ごはんと さかな","すしだけ","マンゴー"],1],
+["しょうらい、どこに いきたいですか。",["いちば","にほん","ホテル","うみ"],1],
+["この ぶんしょうの しゅじんこうは だれですか。",["グラース","エスポワール","セナミ","やまもと"],0]
+]},
+{title:"ちょうかい",subtitle:"Compréhension orale",audio:true,questions:[
+["おとこの ひとは どこに いきますか。",["いちば","ホテル","きょうかい","うみ"],0,"女：どこに いきますか。男：いちばに いきます。やさいを かいます。"],
+["いま なんじですか。",["はちじ","はちじはん","くじ","じゅうじ"],1,"女：いま なんじですか。男：はちじはんです。"],
+["かばんは いくらですか。",["ごひゃくフラン","せんフラン","せんごひゃくフラン","にせんフラン"],2,"客：すみません。この かばんは いくらですか。店員：せんごひゃくフランです。"],
+["いつ うみに いきますか。",["きょう","あした","にちようび","げつようび"],2,"男：あした、うみに いきませんか。女：すみません、あしたは ちょっと。にちようびは どうですか。男：いいですね。"],
+["なにで がっこうに いきますか。",["バス","でんしゃ","ゼミジャン","あるいて"],2,"先生：なにで がっこうに いきますか。学生：ゼミジャンで いきます。"]
+]}
+];
+
+let qIndex=0, answers={}, submitted=false, remaining=90*60;
+const exam=document.getElementById("exam");
+sections.forEach((s,si)=>{
+ const wrap=document.createElement("section");
+ wrap.innerHTML=`<div class="section-title"><div class="num">${si+1}</div><div><h2>${s.title}</h2><small>${s.subtitle}</small></div></div>`;
+ if(s.reading){const r=document.createElement("div");r.className="card reading";r.textContent=s.reading;wrap.appendChild(r)}
+ const card=document.createElement("div");card.className="card";
+ s.questions.forEach((q)=>{
+   qIndex++; const id="q"+qIndex; const d=document.createElement("div");d.className="question";
+   let audio="";
+   if(q[3]) audio=`<button type="button" class="audio-btn" data-script="${encodeURIComponent(q[3])}">▶ Écouter (2 fois maximum)</button>`;
+   d.innerHTML=`<div class="qtext">${qIndex}. ${q[0]}</div>${audio}<div class="options">${q[1].map((o,oi)=>`<label class="option"><input type="radio" name="${id}" value="${oi}"><span>${o}</span></label>`).join("")}</div>`;
+   card.appendChild(d);
+ });
+ wrap.appendChild(card); exam.appendChild(wrap);
+});
+
+const totalQuestions=qIndex;
+document.addEventListener("change",e=>{
+ if(e.target.matches('input[type=radio]')){
+   answers[e.target.name]=Number(e.target.value);
+   document.getElementById("progressBar").style.width=(Object.keys(answers).length/totalQuestions*100)+"%";
+ }
+});
+const plays={};
+document.addEventListener("click",e=>{
+ const b=e.target.closest(".audio-btn"); if(!b)return;
+ const key=b.dataset.script; plays[key]=(plays[key]||0)+1;
+ if(plays[key]>2){alert("Cette piste a déjà été écoutée deux fois.");return}
+ const text=decodeURIComponent(key);
+ if(!("speechSynthesis" in window)){alert("La lecture audio n'est pas disponible sur cet appareil.");return}
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(text.replace(/女：|男：|客：|店員：|先生：|学生：/g,""));
+ u.lang="ja-JP";u.rate=.82;u.pitch=1;speechSynthesis.speak(u);
+ b.textContent=plays[key]===1?"▶ Réécouter (1 écoute restante)":"✓ 2 écoutes utilisées";
+});
+function fmt(t){const h=Math.floor(t/3600),m=Math.floor((t%3600)/60),s=t%60;return String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
+const timer=setInterval(()=>{if(submitted)return;remaining--;document.getElementById("timer").textContent=fmt(Math.max(0,remaining));if(remaining<=0){clearInterval(timer);finish(true)}},1000);
+
+function finish(auto=false){
+ if(submitted)return;
+ const name=document.getElementById("studentName").value.trim();
+ if(!name&&!auto){alert("Veuillez entrer votre nom et prénom avant de terminer.");return}
+ if(!auto && !confirm("Voulez-vous vraiment terminer l'épreuve et afficher votre note ?"))return;
+ submitted=true;clearInterval(timer);speechSynthesis?.cancel?.();
+ let correct=0, idx=0, wrongItems=[];
+ sections.forEach(s=>s.questions.forEach(q=>{idx++;const val=answers["q"+idx];if(val===q[2])correct++;else wrongItems.push({n:idx,given:val==null?"Sans réponse":q[1][val],right:q[1][q[2]]})}));
+ const score=correct*2, pct=Math.round(score/80*100);
+ document.querySelectorAll("input").forEach(x=>x.disabled=true);
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("score").textContent=score+" / 80";
+ document.getElementById("pct").textContent=pct+" %";
+ let msg=pct>=80?"Très bien — maîtrise solide du niveau débutant.":pct>=70?"Bien — niveau satisfaisant.":pct>=60?"Assez bien — quelques bases sont à consolider.":pct>=50?"Niveau fragile — révision recommandée.":"Les acquis essentiels doivent être revus.";
+ if(auto) msg="Temps écoulé. "+msg;
+ document.getElementById("message").textContent=(name?name+" — ":"")+msg;
+ const review=document.getElementById("review");
+ review.innerHTML=wrongItems.length?("<h3>Points à revoir</h3>"+wrongItems.slice(0,20).map(x=>`<div class="wrong"><strong>Question ${x.n}</strong> — Votre réponse : ${x.given}<br>Réponse attendue : <strong>${x.right}</strong></div>`).join("")):"<div class='right'>Toutes les réponses sont correctes.</div>";
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+ try{localStorage.setItem("beva_jp_exam_last",JSON.stringify({name,group:document.getElementById("studentGroup").value,score,pct,date:new Date().toISOString()}))}catch{}
+}
+document.getElementById("submitBtn").addEventListener("click",()=>finish(false));
+</script>
+</body>
+</html>
